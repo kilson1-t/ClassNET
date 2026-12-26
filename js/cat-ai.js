@@ -13,7 +13,15 @@
     const n = norm(w);
     return n && new RegExp('\\b' + n + '\\b', 'i').test(t);
   });
-  const pick = (arr, n) => arr[Math.abs(n) % arr.length];
+  const used = {};
+  function pick(key, arr) {
+    const seen = used[key] || (used[key] = new Set());
+    let free = arr.map((_, i) => i).filter(i => !seen.has(i));
+    if (!free.length) { seen.clear(); free = arr.map((_, i) => i); }
+    const i = free[Math.floor(Math.random() * free.length)];
+    seen.add(i);
+    return arr[i];
+  }
 
   function mistakeTip(t) {
     if (/\bi\s+am\s+name\b|\bmy\s+name\s+is\s+am\b/.test(t)) return 'Dica: diz «My name is Ana», não «I am name».';
@@ -33,7 +41,7 @@
   function phraseCard(seed) {
     const list = CN.DATA && CN.DATA.phrases ? CN.DATA.phrases : [];
     if (!list.length) return { en: 'Practice every day.', pt: 'Pratica todos os dias.' };
-    return pick(list, seed);
+    return pick('phrase:' + (seed % 7), list);
   }
 
   function reply(input, ctx = {}) {
@@ -62,7 +70,7 @@
         { en: `Hi${call}! 🐱 Ready to practise English with me? What did you do today?`, pt: 'Olá! Pronto para praticar inglês comigo? O que fizeste hoje?' },
         { en: `Meow-meow! Nice to see you${call}! Say one sentence in English for me.`, pt: 'Que bom ver-te! Diz uma frase em inglês para mim.' }
       ];
-      return Object.assign(pick(r, turn), { tip, prompt: 'Try: "I am fine, thank you."' });
+      return Object.assign(pick('greet', r), { tip, prompt: 'Try: "I am fine, thank you."' });
     }
 
     // Como estás
@@ -72,7 +80,7 @@
         { en: 'Purrfect! 😺 I had a nap. How are you feeling?', pt: 'Perfeita! Tive uma sesta. Como te sentes?' },
         { en: 'I am great! Meow. Tell me: "I am ..." today.', pt: 'Estou ótima! Diz-me: «I am ...» hoje.' }
       ];
-      return Object.assign(pick(r, turn), { tip, prompt: 'Try: "I am good, thanks!"' });
+      return Object.assign(pick('how', r), { tip, prompt: 'Try: "I am good, thanks!"' });
     }
 
     // Nome
@@ -110,7 +118,7 @@
         { en: `You are welcome${call}! 😊 You are doing great. Want another phrase?`, pt: 'De nada! Estás a correr muito bem. Queres outra frase?' },
         { en: 'Purr! Thank you! 🐱 Keep going — say one more English sentence.', pt: 'Ronron! Obrigada! Continua — diz mais uma frase em inglês.' }
       ];
-      return Object.assign(pick(r, turn), { tip, prompt: 'Try: "I like English."' });
+      return Object.assign(pick('thanks', r), { tip, prompt: 'Try: "I like English."' });
     }
 
     // Gostos
@@ -172,13 +180,15 @@
       };
     }
 
-    // Frase nova do conteúdo
+    // Frase nova do conteúdo (sem repetir o mesmo molde)
     const p = phraseCard(turn + t.length);
-    return {
-      en: `Meow! I like that. 🐾 New phrase for you: "${p.en}" (${p.pt}). Can you say it in English?`,
-      pt: `Miau! Gostei disso. Nova frase para ti: «${p.en}» (${p.pt}). Consegues dizer em inglês?`,
-      tip, prompt: 'Repeat the phrase or say "Help me"'
-    };
+    const fb = pick('fallback', [
+      { en: `Meow! I like that. 🐾 New phrase: "${p.en}" (${p.pt}). Can you say it?`, pt: `Miau! Gostei. Nova frase: «${p.en}» (${p.pt}). Consegues dizer?` },
+      { en: `Purr! Let us learn something new: "${p.en}" — "${p.pt}". Try repeating it!`, pt: `Ronron! Vamos aprender algo novo: «${p.en}» — «${p.pt}». Tenta repetir!` },
+      { en: `Nice try! 🐱 Here is a useful sentence: "${p.en}" (${p.pt}). What do you think?`, pt: `Boa tentativa! Aqui tens uma frase útil: «${p.en}» (${p.pt}). O que achas?` },
+      { en: `Meow-meow! 😺 Say "${p.en}" (${p.pt}) with me, then tell me something about you.`, pt: `Miau-miau! Diz «${p.en}» (${p.pt}) comigo e depois conta-me algo sobre ti.` }
+    ]);
+    return Object.assign({}, fb, { tip, prompt: 'Repeat the phrase or say "Help me"' });
   }
 
   window.CatAI = { reply, starterPrompts: ['Hello, Mimi!', 'How are you?', 'My name is...', 'I like pizza', 'Help me', 'Bye!'] };

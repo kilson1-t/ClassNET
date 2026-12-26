@@ -175,15 +175,10 @@
     },
 
     speakCat(text) {
-      if (!('speechSynthesis' in window)) return;
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = CN.state.rate;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
+      speakTTS(text);
     },
 
-    renderCatAIMessages() {
+    renderCatAIMessages(typing) {
       const list = document.getElementById('ai-messages');
       if (!list) return;
       list.textContent = '';
@@ -191,14 +186,20 @@
         if (m.who === 'user') {
           list.append(V.box('bubble user', el('span', m.en)));
         } else {
+          const prompt = m.prompt ? m.prompt.replace(/^Try:\s*/i, '').replace(/^"|"$/g, '') : '';
           const b = V.box('cat-msg',
             V.box('bubble cat', el('span', m.en)),
             m.pt ? el('p', m.pt, 'ai-pt') : null,
             m.tip ? el('p', '💡 ' + m.tip, 'ai-tip') : null,
-            btn('🔊 Ouvir', 'small ghost ai-say', () => this.speakCat(m.en)));
+            V.box('row wrap',
+              btn('🔊 Ouvir', 'small ghost ai-say', () => this.speakCat(m.en)),
+              prompt ? btn(prompt, 'chip ai-suggest', () => this.sendCatAI(prompt, null)) : null));
           list.append(b);
         }
       });
+      if (typing) {
+        list.append(V.box('cat-msg', V.box('bubble cat typing', '🐱 A Mimi está a escrever…')));
+      }
       list.scrollTop = list.scrollHeight;
     },
 
@@ -224,6 +225,7 @@
         btn(p, 'chip', () => this.sendCatAI(p, input))));
       this.openSheet('🐱 Mimi · Gatinho IA',
         V.box('ai-head-row',
+          el('span', '🐱', 'ai-cat-avatar'),
           el('span', 'Conversa local · A1–A2', 'tiny mut'),
           btn(this.catAiVoice ? '🔊 Voz ligada' : '🔇 Voz desligada', 'small ghost', () => {
             this.catAiVoice = !this.catAiVoice;
@@ -249,14 +251,20 @@
       const chat = CN.state.chat || (CN.state.chat = []);
       chat.push({ who: 'user', en: text });
       const turn = chat.filter(m => m.who === 'user').length;
-      const r = window.CatAI.reply(text, { turn, name: this.catAiName() });
-      chat.push({ who: 'cat', en: r.en, pt: r.pt, tip: r.tip, prompt: r.prompt });
       CN.state.chat = chat.slice(-60);
-      const a = CN.award('chat:' + CN.today() + ':' + turn, 10);
-      this.renderCatAIMessages();
-      this.render(true);
-      if (this.catAiVoice) this.speakCat(r.en);
-      if (a.granted) this.toast('+10 XP. A Mimi adorou conversar contigo!');
+      CN.save();
+      this.renderCatAIMessages(true);
+      clearTimeout(this.catAiTimer);
+      this.catAiTimer = setTimeout(() => {
+        const r = window.CatAI.reply(text, { turn, name: this.catAiName() });
+        CN.state.chat.push({ who: 'cat', en: r.en, pt: r.pt, tip: r.tip, prompt: r.prompt });
+        CN.state.chat = CN.state.chat.slice(-60);
+        const a = CN.award('chat:' + CN.today() + ':' + turn, 10);
+        this.renderCatAIMessages();
+        this.render(true);
+        if (this.catAiVoice) this.speakCat(r.en);
+        if (a.granted) this.toast('+10 XP. A Mimi adorou conversar contigo!');
+      }, 480 + Math.floor(Math.random() * 260));
     },
 
     catAiListen(input) {
@@ -663,16 +671,50 @@
     return Math.round(hit / want.length * 100);
   }
 
+  let voices = [];
+  function loadVoices() {
+    if ('speechSynthesis' in window) voices = speechSynthesis.getVoices() || [];
+  }
+  function bestVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    if (!voices.length) loadVoices();
+    const en = voices.filter(v => /^en[-_]/i.test(v.lang || ''));
+    if (!en.length) return null;
+    const score = v => {
+      const n = (v.name || '').toLowerCase();
+      let s = /en-us/i.test(v.lang) ? 6 : 0;
+      if (/natural|neural|online|premium|enhanced/.test(n)) s += 10;
+      if (/google us english|samantha|aria|jenny|zira|ava|allison|susan|google uk english female/.test(n)) s += 6;
+      if (/david|fred|mark|daniel|alex/.test(n)) s -= 2;
+      if (/espeak|compact/.test(n)) s -= 3;
+      return s;
+    };
+    return en.sort((a, b) => score(b) - score(a))[0] || null;
+  }
+  function setCatTalking(on) {
+    document.querySelectorAll('.cat-avatar, .ai-cat-avatar').forEach(e => e.classList.toggle('speaking', on));
+    document.querySelectorAll('.cat-lesson, .ai-messages').forEach(e => e.classList.toggle('talking', on));
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
   function speakTTS(text, done) {
     if (!('speechSynthesis' in window)) {
       App.toast('Este navegador não tem voz. Lê: ' + text);
       return;
     }
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = CN.state.rate;
-    u.onend = done;
-    u.onerror = () => App.toast('Não foi possível ouvir. Verifica a voz em inglês.');
+    const v = bestVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    const hash = Array.from(text || '').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7);
+    u.rate = Math.max(0.6, Math.min(1.3, CN.state.rate * (0.97 + (hash % 7) * 0.01)));
+    u.pitch = 1 + ((hash % 5) - 2) * 0.025;
+    const finish = () => { setCatTalking(false); if (done) done(); };
+    u.onstart = () => setCatTalking(true);
+    u.onend = finish;
+    u.onerror = () => { setCatTalking(false); App.toast('Não foi possível ouvir. Verifica a voz em inglês.'); };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
