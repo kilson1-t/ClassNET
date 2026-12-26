@@ -1,4 +1,4 @@
-const CACHE = 'classnet-v2';
+const CACHE = 'classnet-v3';
 const ASSETS = [
   './',
   './index.html',
