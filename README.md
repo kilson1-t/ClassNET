@@ -3,6 +3,8 @@
 Rede social educativa gamificada para iniciantes aprenderem inglês, em pt-PT.
 Versão actual: **v1 local / PWA** (sem servidor; todos os dados ficam no dispositivo).
 
+**Publicado em:** https://kilson1-t.github.io/ClassNET/ · repositório: https://github.com/kilson1-t/ClassNET
+
 ## Como abrir
 
 - **Mais rápido:** abrir `index.html` com duplo clique no browser.
@@ -18,6 +20,7 @@ sw.js                   Service worker (cache offline)
 css/styles.css          Temas claro/escuro e layout mobile-first
 js/content.js           Conteúdo compilado (gerado — não editar à mão)
 js/state.js             Estado, localStorage (chave "classnet"), XP, streak, níveis, conquistas
+js/cat-ai.js            Gatinho IA (Mimi): respostas locais em inglês para iniciantes
 js/views.js             Vistas das 5 abas e componentes
 js/app.js               Acções, navegação, áudio, registo do service worker
 data/phrases.json       Frases do dia
@@ -48,7 +51,12 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 - 28 desafios A1/A2 com dicas, XP uma única vez por desafio e modo revisão.
 - Revisão espaçada simples das frases guardadas (caixas de 1 a 30 dias).
 - XP, níveis, 9 conquistas, meta diária, calendário de 14 dias e streak com data local.
-- Tema automático/claro/escuro, Mensagens e Atividade locais, exportação e reposição de dados.
+- Visual branco inspirado no Duolingo: barra de navegação flutuante e translúcida, botões 3D, cartões de boas-vindas.
+- Caminho de aprendizagem com 6 unidades desbloqueáveis e mini-lições interativas (ouvir/traduzir, 4 passos por lição).
+- Corações (5, recuperam 1 a cada 30 min ou por 20 XP), missões diárias (+15 XP cada) e ligas semanais Bronze/Prata/Ouro.
+- **Gatinho da teacher.ana**: fala a frase do dia e das mini-lições em inglês; o participante repete pelo microfone (`SpeechRecognition`, com alternativa manual) e ganha +20 XP.
+- **Mimi, Gatinho IA**: conversa local em inglês (A1–A2) com tradução e dicas em pt-PT, voz seleccionada entre as melhores do dispositivo, microfone, sugestões e histórico guardado.
+- Tema automático/claro/escuro (branco por defeito), Mensagens e Atividade locais, exportação e reposição de dados.
 - Compatibilidade com o estado do protótipo anterior (`classnet` em `localStorage` é migrado automaticamente).
 
 ## Regras de XP
@@ -62,7 +70,10 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 | Gostar | 5 | 1× por publicação |
 | Acertar desafio | 20 | 1× por desafio |
 | Ver história | 5 | 1× por história por dia |
+| Acertar passo de mini-lição | 10 | 1× por passo |
+| Repetir frase do gatinho / conversar com a Mimi | 20 / 10 | 1× por frase/dia · 1× por mensagem |
+| Concluir missão diária | 15 | 1× por missão por dia |
 
 ## Próximos passos
 
-Ver `PLANO_CLASSNET.md` — Fase 5 (publicar e testar PWA no Android), Fase 6 (Lighthouse/Playwright), Fase 7 (Supabase + contas) e Fase 10 (Capacitor/APK).
+Ver `PLANO_CLASSNET.md` — Fase 5 (testar instalação/offline no Android), Fase 4 (MP3 pré-gravados), Fase 6 (Lighthouse/Playwright), Fase 7 (Supabase + contas) e Fase 10 (Capacitor/APK).

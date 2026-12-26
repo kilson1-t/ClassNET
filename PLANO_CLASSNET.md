@@ -6,6 +6,8 @@
 > **Localização actual do projecto:** `C:\Users\kilso\Desktop\ClasseNET`
 >
 > **Decisões tomadas ao iniciar:** v1 local/PWA (sem servidor ainda) · uso pessoal/teste · voz do sistema com suporte preparado para MP3 · identidade ClassNET mantida.
+>
+> **Estado actual (26/12/2026):** repositório `https://github.com/kilson1-t/ClassNET` criado e com GitHub Pages activo em `https://kilson1-t.github.io/ClassNET/`. Além do plano original, foram acrescentados: visual branco estilo Duolingo, barra flutuante translúcida, mini-lições por unidades, corações, missões diárias, ligas semanais, gatinho falante com repetição por microfone e Gatinho IA «Mimi».
 
 ## Fase 0 — Alinhamento e decisões (antes de tocar no código)
 - [ ] Alinhar os dois documentos: decidir quais funcionalidades do `Briefing do Projeto` entram na v1 (o `Prompt Completo` descreve o protótipo actual).
@@ -14,13 +16,14 @@
 - [ ] Confirmar plataforma inicial: **Web/PWA primeiro → Android depois**.
 - [ ] Confirmar stack: **JS/ES6+ → TypeScript + React + Capacitor**; backend **Supabase** (ou Firebase).
 - [ ] Definir critérios de aceitação do MVP (5 abas sem erros, dados persistem, foco por teclado, feedback claro).
-- [ ] Criar repositório Git no GitHub e proteger a branch principal.
+- [x] Criar repositório Git no GitHub (`kilson1-t/ClassNET`, branch `main`).
 
 ## Fase 1 — Organizar o projecto no workspace
 - [x] Copiar/migrar `C:\Users\kilso\Downloads\ClassNET.html` para a pasta do projecto (actual: `C:\Users\kilso\Desktop\ClasseNET`).
 - [x] Separar o ficheiro único em: `index.html`, `css/styles.css`, `js/state.js`, `js/views.js`, `js/app.js`, `data/*.json`.
 - [x] Criar `README.md` com instruções de execução e estrutura de pastas.
-- [ ] Instalar **Node.js LTS**, **Git** e extensão **Live Server** no VS Code.
+- [x] Instalar **Git** (portátil) e **GitHub CLI** na conta de utilizador.
+- [ ] Instalar **Node.js LTS** e extensão **Live Server** no VS Code.
 - [x] Validar abertura no browser e em emulação móvel (375 × 812 px).
 
 ## Fase 2 — Consolidar e corrigir o protótipo
@@ -55,8 +58,8 @@
 - [x] Criar logótipo e gerar os ícones PNG.
 - [x] Criar `sw.js` com cache da app, do conteúdo e dos recursos estáticos.
 - [x] Registar o service worker (em HTTPS/localhost) e oferecer botão/aviso "Instalar aplicação".
-- [ ] Garantir HTTPS (obrigatório para service worker e clipboard).
-- [ ] Publicar em **GitHub Pages**, **Netlify** ou **Vercel**.
+- [x] Garantir HTTPS (obrigatório para service worker e clipboard).
+- [x] Publicar em **GitHub Pages** (`https://kilson1-t.github.io/ClassNET/`); Netlify Drop fica como plano B.
 - [ ] Testar instalação no Chrome Android e funcionamento offline.
 
 ## Fase 6 — Qualidade e testes
@@ -78,16 +81,16 @@
 - [ ] Moderação: denúncia, bloqueio, filtro de conteúdo e registo de acções.
 
 ## Fase 8 — Gamificação social e descoberta
-- [ ] Ranking semanal e ligas.
-- [ ] Missões diárias e desafio do dia.
+- [x] Ligas semanais locais (Bronze/Prata/Ouro); ranking entre utilizadores fica para Fase 7.
+- [x] Missões diárias locais (+15 XP cada) e desafio do dia.
 - [ ] Perfil completo: nível, metas, posts, salvados, curtidos, estatísticas por tema.
 - [ ] Pesquisa e filtros em Explorar (Vocabulário, Gramática, Conversação, Pronúncia, Desafios).
 - [ ] Comunidades para seguir e secção "Em alta".
 
 ## Fase 9 — Funcionalidades avançadas (v2, opcionais)
-- [ ] Prática de fala com reconhecimento de voz e feedback de pronúncia.
+- [x] Prática de fala local (repetição da frase do gatinho + conversa com a Mimi, `SpeechRecognition` en-US); feedback de pronúncia detalhado pendente.
 - [ ] Novos formatos de exercício: ditado, preencher lacuna, ordenar palavras, listening.
-- [ ] Mini-diálogos / tutor IA com limite de uso e moderação.
+- [x] Tutor IA local «Mimi» (regras + dicas em pt-PT); modelo de linguagem, limite de uso e moderação pendentes.
 - [ ] Sincronização diferida (offline-first) robusta.
 
 ## Fase 10 — Empacotamento Android (APK)
