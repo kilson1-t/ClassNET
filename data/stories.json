@@ -1,0 +1,7 @@
+[
+  {"id":"you","icon":"➕","name":"O teu story","en":"What did you learn today?","pt":"O que aprendeste hoje?","tip":"Cria a tua frase de hoje e partilha o teu progresso.","action":"create"},
+  {"id":"teacher.ana","icon":"👩‍🏫","name":"teacher.ana","en":"Practice makes progress.","pt":"Praticar traz progresso.","tip":"Não precisas de ser perfeito — só de aparecer todos os dias.","action":"story"},
+  {"id":"english.daily","icon":"🇬🇧","name":"english.daily","en":"Have a nice day!","pt":"Tem um bom dia!","tip":"Uma despedida simples e simpática para qualquer conversa.","action":"story"},
+  {"id":"vocab.today","icon":"📚","name":"vocab.today","en":"Book means livro.","pt":"Book significa livro.","tip":"Guarda esta palavra no separador Criar para a rever depois.","action":"story"},
+  {"id":"quiz.time","icon":"❓","name":"quiz.time","en":"Ready for a quick challenge?","pt":"Pronto para um desafio rápido?","tip":"Cada acerto vale 20 XP.","action":"challenges"}
+]

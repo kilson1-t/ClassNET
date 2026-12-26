@@ -1,0 +1,50 @@
+{
+  "Saudações": [
+    ["Hello!", "Olá!"],
+    ["Good morning!", "Bom dia!"],
+    ["How are you?", "Como estás?"],
+    ["Nice to meet you.", "Prazer em conhecer-te."],
+    ["See you soon!", "Até já!"],
+    ["Good night!", "Boa noite!"]
+  ],
+  "Cortesia": [
+    ["Please.", "Por favor."],
+    ["Excuse me.", "Com licença."],
+    ["You're welcome.", "De nada."],
+    ["Thank you very much.", "Muito obrigado."],
+    ["Sorry, I'm late.", "Desculpa, estou atrasado."],
+    ["Take your time.", "Não tenhas pressa."]
+  ],
+  "No dia a dia": [
+    ["I'm hungry.", "Tenho fome."],
+    ["What time is it?", "Que horas são?"],
+    ["Where is the bus stop?", "Onde é a paragem do autocarro?"],
+    ["I live in Portugal.", "Moro em Portugal."],
+    ["Let's go for a walk.", "Vamos dar um passeio."],
+    ["I need to study English.", "Preciso de estudar inglês."]
+  ],
+  "Números e tempo": [
+    ["One, two, three.", "Um, dois, três."],
+    ["It's ten o'clock.", "São dez horas."],
+    ["It's raining today.", "Está a chover hoje."],
+    ["See you tomorrow.", "Até amanhã."],
+    ["I have five minutes.", "Tenho cinco minutos."],
+    ["Today is Monday.", "Hoje é segunda-feira."]
+  ],
+  "Comida e bebida": [
+    ["I'd like a coffee, please.", "Gostaria de um café, por favor."],
+    ["Can I have the menu, please?", "Posso ver o menu, por favor?"],
+    ["The bill, please.", "A conta, por favor."],
+    ["I'm thirsty.", "Tenho sede."],
+    ["It's delicious!", "Está delicioso!"],
+    ["Water, please.", "Água, por favor."]
+  ],
+  "Viagem": [
+    ["Where is the train station?", "Onde fica a estação de comboio?"],
+    ["How much does it cost?", "Quanto custa?"],
+    ["Turn left at the corner.", "Vira à esquerda na esquina."],
+    ["I'm lost.", "Estou perdido."],
+    ["Is this the right bus?", "É este o autocarro certo?"],
+    ["I have a reservation.", "Tenho uma reserva."]
+  ]
+}
