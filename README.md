@@ -9,7 +9,7 @@ Versão actual: **v1 local / PWA** (sem servidor; todos os dados ficam no dispos
 
 - **Mais rápido:** abrir `index.html` com duplo clique no browser.
 - **Recomendado:** VS Code + extensão **Live Server** → botão *Go Live* → abrir no telemóvel na mesma rede.
-- Para instalar no Android: publicar esta pasta no **Netlify Drop** (ou GitHub Pages / Vercel) e abrir o URL no Chrome → **Instalar aplicação**. O `manifest.json` e o `sw.js` já estão prontos (o service worker só regista em HTTPS ou `localhost`).
+- **Android / PWA:** abrir https://kilson1-t.github.io/ClassNET/ no Chrome → **Instalar aplicação**. O `manifest.json` e o `sw.js` já estão prontos (o service worker só regista em HTTPS ou `localhost`); o Netlify Drop fica como plano B.
 
 ## Estrutura
 
@@ -19,6 +19,7 @@ manifest.json           Manifesto PWA
 sw.js                   Service worker (cache offline)
 css/styles.css          Temas claro/escuro e layout mobile-first
 js/content.js           Conteúdo compilado (gerado — não editar à mão)
+js/audio-map.js         Mapa frase → MP3 (gerado — não editar à mão)
 js/state.js             Estado, localStorage (chave "classnet"), XP, streak, níveis, conquistas
 js/cat-ai.js            Gatinho IA (Mimi): respostas locais em inglês para iniciantes
 js/views.js             Vistas das 5 abas e componentes
@@ -27,8 +28,10 @@ data/phrases.json       Frases do dia
 data/topics.json        Tópicos e pares EN/PT
 data/challenges.json    Desafios de escolha múltipla
 data/stories.json       Histórias da barra superior
+audio/                  73 ficheiros MP3 pré-gravados (frases, expressões, desafios, histórias)
 icons/                  Ícones 192 e 512 px
 scripts/build-data.ps1  Regera js/content.js a partir de data/*.json
+scripts/build-audio.ps1 Regera os MP3 e js/audio-map.js a partir de data/*.json
 PLANO_CLASSNET.md       Checklist completo do projecto
 ```
 
@@ -39,12 +42,16 @@ PLANO_CLASSNET.md       Checklist completo do projecto
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts/build-data.ps1
    ```
-3. Recarregar a página.
+3. Se adicionaste frases novas em inglês, executar também (requer internet na geração):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/build-audio.ps1
+   ```
+4. Recarregar a página.
 
 ## Funcionalidades implementadas
 
 - 5 abas: Início, Explorar, Criar, Desafios, Perfil.
-- Frase do dia rotativa (30 frases), áudio por `speechSynthesis` (en-US, velocidade ajustável), gosto, guardar, copiar e comentários.
+- Frase do dia rotativa (30 frases), **áudio MP3 pré-gravado** para as 73 frases fixas com `speechSynthesis` como fallback (velocidade ajustável), gosto, guardar, copiar e comentários.
 - Barra de histórias com conteúdo real e painel de visualização.
 - Feed com publicações próprias, gostos, favoritos e comentários **por publicação**.
 - 6 temas com 36 expressões e pesquisa/filtros em Explorar.
@@ -76,4 +83,4 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 
 ## Próximos passos
 
-Ver `PLANO_CLASSNET.md` — Fase 5 (testar instalação/offline no Android), Fase 4 (MP3 pré-gravados), Fase 6 (Lighthouse/Playwright), Fase 7 (Supabase + contas) e Fase 10 (Capacitor/APK).
+Ver `PLANO_CLASSNET.md` — Fase 5 (testar instalação/offline no Chrome Android), Fase 6 (Lighthouse/Playwright), Fase 7 (Supabase + contas e Mimi com LLM/voz neural) e Fase 10 (Capacitor/APK).

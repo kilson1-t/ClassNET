@@ -10,6 +10,12 @@
   let lesson = null;
   let speaking = null; // estado da prática com o gatinho
 
+  function audioFor(text) {
+    const map = window.CLASSNET_AUDIO || {};
+    const key = String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return map[key] || null;
+  }
+
   const App = {
     exploreFilter: 'Todos',
     catHidden: {},
@@ -59,15 +65,24 @@
         if (r.granted) this.feedback('+10 XP. Boa!', r.newBadges);
         this.render(true);
       };
-      if (opts.audio) {
+      const src = opts.audio || audioFor(text);
+      if (src) {
         try {
           if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-          const a = new Audio(opts.audio);
+          let fellBack = false;
+          const fallback = () => {
+            if (fellBack) return;
+            fellBack = true;
+            setCatTalking(false);
+            speakTTS(text, done);
+          };
+          const a = new Audio(src);
           a.playbackRate = CN.state.rate;
-          a.onended = done;
-          a.onerror = () => speakTTS(text, done);
+          a.onplaying = () => setCatTalking(true);
+          a.onended = () => { setCatTalking(false); done(); };
+          a.onerror = fallback;
           currentAudio = a;
-          a.play().catch(() => speakTTS(text, done));
+          a.play().catch(fallback);
           return;
         } catch (e) { /* usa síntese de voz */ }
       }

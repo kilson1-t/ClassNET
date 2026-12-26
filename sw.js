@@ -1,16 +1,19 @@
-const CACHE = 'classnet-v4';
+const CACHE = 'classnet-v5';
+importScripts('./js/audio-map.js');
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
+  './js/audio-map.js',
   './js/content.js',
   './js/state.js',
   './js/cat-ai.js',
   './js/views.js',
   './js/app.js',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  ...Object.values(self.CLASSNET_AUDIO || {})
 ];
 
 self.addEventListener('install', e => {

@@ -51,7 +51,7 @@
 - [x] Níveis por XP, conquistas/insígnias, meta diária e calendário de streak.
 - [x] Mensagens e Atividade com conteúdo local real (antes de existir servidor).
 - [x] Alternância manual de tema claro/escuro guardada em `localStorage` (mantendo o automático).
-- [ ] Áudio: MP3 pré-gerados como fonte principal, `speechSynthesis` como fallback, botão repetir e velocidade (0,75 / 0,85 / 1,0). *(estrutura e TTS feitos; MP3 pendente)*
+- [x] Áudio: 73 MP3 pré-gerados como fonte principal (`scripts/build-audio.ps1`, `js/audio-map.js`, `audio/`), `speechSynthesis` como fallback para texto dinâmico, gatinho animado e velocidade ajustável.
 
 ## Fase 5 — PWA (instalável e offline)
 - [x] Criar `manifest.json` (nome, cores, `display: standalone`, `start_url`, ícones 192 e 512 px).
