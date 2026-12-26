@@ -161,6 +161,11 @@ nav [aria-current]{color:var(--green-d);background:rgba(88,204,2,.16);font-weigh
 section{display:flex;flex-direction:column;gap:10px}
 .lesson-top{display:flex;align-items:center;gap:10px}
 .lesson-top .bar{flex:1}
+.lesson-input{width:100%}
+.order-slots{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:2px dashed var(--line);border-radius:14px;background:var(--soft);align-items:center}
+.order-slots button{padding:5px 10px;border-radius:10px;font-size:.9rem}
+.order-pool{display:flex;flex-wrap:wrap;gap:6px}
+.order-pool button{padding:6px 11px;border-radius:12px;font-size:.9rem}
 .feedback-bar{padding:12px 14px;border-radius:14px;font-weight:700;display:flex;align-items:center;gap:8px;border:2px solid}
 .feedback-bar.good{background:var(--green-soft);border-color:var(--green);color:var(--green-d)}
 .feedback-bar.bad{background:var(--red-soft);border-color:var(--red);color:var(--red-d)}

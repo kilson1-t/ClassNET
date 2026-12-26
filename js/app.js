@@ -470,17 +470,33 @@
         return shuffle([correct, ...others], idx + 3);
       };
       const steps = [];
-      pairs.slice(0, 4).forEach(([en, pt], i) => {
-        const type = i % 2 === 0 ? 'listen' : 'say';
-        const correct = type === 'listen' ? pt : en;
-        const pool = (type === 'listen' ? allPairs.map(p => p[1]) : allPairs.map(p => p[0]));
-        steps.push({
-          type, en, pt, key: unit + ':' + type + ':' + en,
-          options: optsFor(correct, pool, i),
-          correct
-        });
+      const types = ['listen', 'say', 'dictation', 'gap', 'order'];
+      const wordPool = Array.from(new Set(allPairs.flatMap(p => tokenize(p[0]))))
+        .filter(w => w.length > 2);
+      types.forEach((type, i) => {
+        const [en, pt] = pairs[i % pairs.length];
+        const words = tokenize(en);
+        const st = { type, en, pt, key: unit + ':' + type + ':' + en };
+        if (type === 'listen' || type === 'say') {
+          st.correct = type === 'listen' ? pt : en;
+          const pool = type === 'listen' ? allPairs.map(p => p[1]) : allPairs.map(p => p[0]);
+          st.options = optsFor(st.correct, pool, i);
+        } else if (type === 'gap') {
+          const idx = Math.max(0, Math.floor(words.length / 2));
+          st.missing = words[idx];
+          st.before = words.slice(0, idx).join(' ');
+          st.after = words.slice(idx + 1).join(' ');
+          const others = shuffle(wordPool.filter(w => w.toLowerCase() !== st.missing.toLowerCase()), i + 5).slice(0, 2);
+          st.options = shuffle([st.missing, ...others], i + 3);
+          st.correct = st.missing;
+        } else if (type === 'order') {
+          st.pieces = words.map((w, idx) => ({ w, idx }));
+          st.shuffled = shuffle(st.pieces, i + 11);
+          st.right = words.join(' ');
+        }
+        steps.push(st);
       });
-      lesson = { unit, steps, index: 0, picked: null, earned: 0, finished: false };
+      lesson = { unit, steps, index: 0, picked: null, typed: '', built: [], earned: 0, finished: false };
       this.renderLesson();
     },
 
@@ -504,6 +520,7 @@
         return;
       }
       const st = lesson.steps[lesson.index];
+      const names = { listen: 'Ouvir', say: 'Traduzir', dictation: 'Ditado', gap: 'Lacuna', order: 'Ordenar' };
       const pct = Math.round(lesson.index / lesson.steps.length * 100);
       const bar = el('div', '', 'bar');
       const fill = el('i');
@@ -514,20 +531,69 @@
         bar,
         heartsRowInline());
       const body = [top,
-        el('p', `Passo ${lesson.index + 1} de ${lesson.steps.length} · ${lesson.unit}`, 'label')];
+        el('p', `Passo ${lesson.index + 1} de ${lesson.steps.length} · ${names[st.type] || ''} · ${lesson.unit}`, 'label')];
+      const picked = lesson.picked;
       if (st.type === 'listen') {
         body.push(el('h2', 'Ouve e escolhe a tradução'),
           V.catSpeaker(st.en, 'lesson:' + st.key, { label: '🐱 O gatinho da teacher.ana diz:' }));
-      } else {
+        st.options.forEach(o => {
+          const cls = picked !== null ? (o === st.correct ? 'ok' : picked === o ? 'no' : '') : '';
+          body.push(btn(o, cls, () => this.answerLesson(o)));
+        });
+      } else if (st.type === 'say') {
         body.push(el('h2', 'Como se diz em inglês?'), el('p', st.pt, 'big'));
+        st.options.forEach(o => {
+          const cls = picked !== null ? (o === st.correct ? 'ok' : picked === o ? 'no' : '') : '';
+          body.push(btn(o, cls, () => this.answerLesson(o)));
+        });
+      } else if (st.type === 'dictation') {
+        body.push(el('h2', '🐱 Ditado: escreve o que o gatinho diz'),
+          V.box('cat-head',
+            btn('🐱', 'cat-avatar', () => this.speak(st.en, { id: 'lesson:' + st.key })),
+            V.box('cat-bubble',
+              el('span', 'O gatinho diz:', 'label'),
+              el('p', picked !== null ? st.en : '🔊 Toca no gatinho e escreve a frase em inglês', 'big'))));
+        if (picked === null) {
+          const inp = el('input', lesson.typed || '', 'lesson-input');
+          inp.placeholder = 'Escreve a frase em inglês…';
+          inp.setAttribute('aria-label', 'Escreve o que o gatinho disse');
+          inp.oninput = () => { lesson.typed = inp.value; };
+          const check = () => this.answerLesson(inp.value.trim());
+          inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+          body.push(inp, btn('✓ Verificar', 'go', check));
+        }
+      } else if (st.type === 'gap') {
+        body.push(el('h2', 'Preenche a lacuna'),
+          el('p', `${st.before} ____ ${st.after}`, 'big'),
+          el('p', st.pt, 'tr'));
+        st.options.forEach(o => {
+          const cls = picked !== null ? (o === st.correct ? 'ok' : picked === o ? 'no' : '') : '';
+          body.push(btn(o, cls, () => this.answerLesson(o)));
+        });
+      } else if (st.type === 'order') {
+        body.push(el('h2', 'Ordena as palavras'), el('p', st.pt, 'tr'));
+        const slots = V.box('order-slots');
+        if (lesson.built.length) {
+          lesson.built.forEach((idx, pos) => {
+            slots.append(btn(st.pieces[idx].w, '', () => this.removeOrderWord(pos)));
+          });
+        } else {
+          slots.append(el('span', 'Toca nas palavras pela ordem certa…', 'tiny mut'));
+        }
+        body.push(slots);
+        if (picked === null) {
+          const pool = V.box('order-pool');
+          st.shuffled.forEach(p => {
+            if (!lesson.built.includes(p.idx)) pool.append(btn(p.w, 'pri', () => this.addOrderWord(p.idx)));
+          });
+          body.push(pool,
+            V.box('row wrap',
+              btn('✓ Verificar', 'go', () => this.answerLesson(lesson.built.map(i => st.pieces[i].w).join(' '))),
+              btn('↺ Limpar', 'small ghost', () => { lesson.built = []; this.renderLesson(); })));
+        }
       }
-      st.options.forEach(o => {
-        const picked = lesson.picked;
-        const cls = picked !== null ? (o === st.correct ? 'ok' : picked === o ? 'no' : '') : '';
-        body.push(btn(o, cls, () => this.answerLesson(o)));
-      });
-      if (lesson.picked !== null) {
-        const ok = lesson.picked === st.correct;
+      if (picked !== null) {
+        const ok = lesson.ok;
         body.push(V.box('feedback-bar ' + (ok ? 'good' : 'bad'),
           el('span', ok ? '✅' : '❌'),
           el('span', ok ? `Certo! +10 XP · ${st.en} = ${st.pt}` : `Correto: ${st.en} = ${st.pt}`)));
@@ -548,8 +614,12 @@
     answerLesson(choice) {
       if (!lesson || lesson.picked !== null) return;
       const st = lesson.steps[lesson.index];
-      lesson.picked = choice;
-      if (choice === st.correct) {
+      const freeText = st.type === 'dictation' || st.type === 'order';
+      if (freeText && !String(choice || '').trim()) { this.toast('Escreve ou ordena a frase primeiro.'); return; }
+      const ok = freeText ? phraseMatch(String(choice), st.en) : choice === st.correct;
+      lesson.picked = freeText ? String(choice) : choice;
+      lesson.ok = ok;
+      if (ok) {
         const r = CN.award('lesson:' + st.key, 10);
         if (r.granted) lesson.earned += 10;
         this.feedback(r.granted ? '+10 XP. Boa!' : 'Certo!', r.newBadges);
@@ -562,10 +632,27 @@
       this.render(true);
     },
 
+    addOrderWord(idx) {
+      if (!lesson || lesson.picked !== null) return;
+      const st = lesson.steps[lesson.index];
+      if (st.type !== 'order' || lesson.built.includes(idx)) return;
+      lesson.built.push(idx);
+      this.renderLesson();
+    },
+
+    removeOrderWord(pos) {
+      if (!lesson || lesson.picked !== null) return;
+      lesson.built.splice(pos, 1);
+      this.renderLesson();
+    },
+
     nextLessonStep() {
       if (!lesson) return;
       lesson.index++;
       lesson.picked = null;
+      lesson.ok = false;
+      lesson.typed = '';
+      lesson.built = [];
       if (lesson.index >= lesson.steps.length) lesson.finished = true;
       this.renderLesson();
       this.render(true);
@@ -657,6 +744,14 @@
 
   function normWords(t) {
     return (t || '').toLowerCase().replace(/[^a-z0-9\s']/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  function tokenize(text) {
+    return (text || '').replace(/[^A-Za-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  }
+  function phraseMatch(said, target) {
+    const a = normWords(said).join(' ');
+    const b = normWords(target).join(' ');
+    return !!a && (a === b || catScore(said, target) >= 80);
   }
   function catScore(said, target) {
     const want = normWords(target);

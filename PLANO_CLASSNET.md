@@ -89,7 +89,7 @@
 
 ## Fase 9 — Funcionalidades avançadas (v2, opcionais)
 - [x] Prática de fala local (repetição da frase do gatinho + conversa com a Mimi, `SpeechRecognition` en-US); feedback de pronúncia detalhado pendente.
-- [ ] Novos formatos de exercício: ditado, preencher lacuna, ordenar palavras, listening.
+- [x] Novos formatos de exercício nas mini-lições: ditado, preencher lacuna e ordenar palavras (junto com listening e tradução).
 - [x] Tutor IA local «Mimi» (regras + dicas em pt-PT); modelo de linguagem, limite de uso e moderação pendentes.
 - [ ] Sincronização diferida (offline-first) robusta.
 

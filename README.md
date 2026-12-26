@@ -52,7 +52,7 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 - Revisão espaçada simples das frases guardadas (caixas de 1 a 30 dias).
 - XP, níveis, 9 conquistas, meta diária, calendário de 14 dias e streak com data local.
 - Visual branco inspirado no Duolingo: barra de navegação flutuante e translúcida, botões 3D, cartões de boas-vindas.
-- Caminho de aprendizagem com 6 unidades desbloqueáveis e mini-lições interativas (ouvir/traduzir, 4 passos por lição).
+- Caminho de aprendizagem com 6 unidades desbloqueáveis e mini-lições interativas de **5 formatos**: ouvir e escolher tradução, traduzir para inglês, ditado (escrever o que o gatinho diz), preencher lacuna e ordenar palavras.
 - Corações (5, recuperam 1 a cada 30 min ou por 20 XP), missões diárias (+15 XP cada) e ligas semanais Bronze/Prata/Ouro.
 - **Gatinho da teacher.ana**: fala a frase do dia e das mini-lições em inglês; o participante repete pelo microfone (`SpeechRecognition`, com alternativa manual) e ganha +20 XP.
 - **Mimi, Gatinho IA**: conversa local em inglês (A1–A2) com tradução e dicas em pt-PT, voz seleccionada entre as melhores do dispositivo, microfone, sugestões e histórico guardado.
