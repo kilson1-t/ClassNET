@@ -9,6 +9,7 @@
   let currentAudio = null;
   let lesson = null;
   let speaking = null; // estado da prática com o gatinho
+  let installPrompt = null; // beforeinstallprompt (PWA instalável)
 
   function audioFor(text) {
     const map = window.CLASSNET_AUDIO || {};
@@ -20,6 +21,16 @@
     exploreFilter: 'Todos',
     catHidden: {},
     catAiVoice: true,
+
+    get installPrompt() { return installPrompt; },
+
+    installApp() {
+      if (!installPrompt) return;
+      const ev = installPrompt;
+      installPrompt = null;
+      ev.prompt();
+      if (ev.userChoice) ev.userChoice.then(() => this.render(true));
+    },
 
     toast(msg) {
       const t = document.getElementById('toast');
@@ -861,6 +872,16 @@
         (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      installPrompt = e;
+      App.render(true);
+    });
+    window.addEventListener('appinstalled', () => {
+      installPrompt = null;
+      App.toast('ClassNET instalado no dispositivo! 🎉');
+      App.render(true);
+    });
   }
 
   window.App = App;

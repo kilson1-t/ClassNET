@@ -474,6 +474,12 @@
         el('p', 'Velocidade da voz', 'tiny mut'),
         box('chips', ...[0.75, 0.85, 1].map(r => btn(`${r}×`, 'chip' + (Math.abs(s.rate - r) < 0.01 ? ' active' : ''), () => window.App.setRate(r))))));
 
+      if (window.App && window.App.installPrompt) {
+        v.append(card(el('h2', '📲 Instalar aplicação'),
+          muted('Coloca o ClassNET no ecrã principal: abre sem browser e funciona offline.'),
+          btn('Instalar aplicação', 'go small', () => window.App.installApp())));
+      }
+
       v.append(card(el('h2', 'Dados'),
         muted('Tudo fica guardado neste dispositivo. Exporta uma cópia se quiseres guardar o progresso.'),
         box('row wrap',
