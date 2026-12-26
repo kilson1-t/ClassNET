@@ -60,7 +60,7 @@
 - [x] Registar o service worker (em HTTPS/localhost) e oferecer botão/aviso "Instalar aplicação".
 - [x] Garantir HTTPS (obrigatório para service worker e clipboard).
 - [x] Publicar em **GitHub Pages** (`https://kilson1-t.github.io/ClassNET/`); Netlify Drop fica como plano B.
-- [ ] Testar instalação no Chrome Android e funcionamento offline.
+- [ ] Testar instalação no Chrome Android e funcionamento offline no telefone *(critérios validados no browser: HTTPS, manifesto, `beforeinstallprompt` e 85 recursos em cache, incluindo 73 MP3)*.
 
 ## Fase 6 — Qualidade e testes
 - [x] Checklist funcional: 5 abas sem erros, dados sobrevivem a reload, foco por teclado, toasts claros.
