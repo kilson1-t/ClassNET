@@ -1,4 +1,4 @@
-const CACHE = 'classnet-v6';
+const CACHE = 'classnet-v7';
 importScripts('./js/audio-map.js');
 const ASSETS = [
   './',
@@ -17,7 +17,11 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.allSettled(ASSETS.map(u => c.add(new Request(u, { cache: 'reload' })))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
