@@ -29,6 +29,9 @@ data/topics.json        Tópicos e pares EN/PT
 data/challenges.json    Desafios de escolha múltipla
 data/stories.json       Histórias da barra superior
 audio/                  73 ficheiros MP3 pré-gravados (frases, expressões, desafios, histórias)
+fonts/                  WOFF2 locais (Bricolage Grotesque + Figtree)
+netlify.toml            Configuração de publicação, funções e cache
+netlify/functions/mimi.js Função de IA real (requer MIMI_API_KEY)
 icons/                  Ícones 192 e 512 px
 scripts/build-data.ps1  Regera js/content.js a partir de data/*.json
 scripts/build-audio.ps1 Regera os MP3 e js/audio-map.js a partir de data/*.json
@@ -62,7 +65,7 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 - Caminho de aprendizagem com 6 unidades desbloqueáveis e mini-lições interativas de **5 formatos**: ouvir e escolher tradução, traduzir para inglês, ditado (escrever o que o gatinho diz), preencher lacuna e ordenar palavras.
 - Corações (5, recuperam 1 a cada 30 min ou por 20 XP), missões diárias (+15 XP cada) e ligas semanais Bronze/Prata/Ouro.
 - **Gatinho da teacher.ana**: fala a frase do dia e das mini-lições em inglês; o participante repete pelo microfone (`SpeechRecognition`, com alternativa manual) e ganha +20 XP.
-- **Mimi, Gatinho IA**: conversa local em inglês (A1–A2) com tradução e dicas em pt-PT, voz seleccionada entre as melhores do dispositivo, microfone, sugestões e histórico guardado.
+- **Mimi, Gatinho IA**: conversa em inglês (A1–A2) com tradução e dicas em pt-PT, voz seleccionada entre as melhores do dispositivo, microfone, sugestões e histórico guardado. Modo **local** por defeito (offline) e modo **IA real** opcional via `netlify/functions/mimi.js`, com fallback automático para o modo local.
 - Tema automático/claro/escuro (branco por defeito), Mensagens e Atividade locais, exportação e reposição de dados.
 - Compatibilidade com o estado do protótipo anterior (`classnet` em `localStorage` é migrado automaticamente).
 
@@ -81,6 +84,13 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 | Repetir frase do gatinho / conversar com a Mimi | 20 / 10 | 1× por frase/dia · 1× por mensagem |
 | Concluir missão diária | 15 | 1× por missão por dia |
 
+## Activar a Mimi com IA real (opcional)
+
+1. Ligar o repositório `kilson1-t/ClassNET` ao Netlify (sem comando de build; pasta publicada `.`).
+2. Em *Site configuration → Environment variables*, definir `MIMI_API_KEY` (ou `OPENAI_API_KEY`); opcionalmente `MIMI_MODEL` (por defeito `gpt-4o-mini`) e `MIMI_API_BASE` para outro provedor compatível com OpenAI.
+3. No ClassNET → **Perfil → Preferências → Mimi**, escolher **IA real (Netlify)**.
+4. Sem chave ou sem ligação, a app continua a funcionar em modo local sem erros.
+
 ## Próximos passos
 
-Ver `PLANO_CLASSNET.md` — Fase 5 (testar instalação/offline no Chrome Android), Fase 6 (Lighthouse/Playwright), Fase 7 (Supabase + contas e Mimi com LLM/voz neural) e Fase 10 (Capacitor/APK).
+Ver `PLANO_CLASSNET.md` — Fase 5 (testar instalação/offline no Chrome Android), Fase 6 (testes Playwright), Fase 7 (Supabase + contas e sincronização) e Fase 10 (Capacitor/APK).

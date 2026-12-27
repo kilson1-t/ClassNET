@@ -67,7 +67,7 @@
 - [ ] Testar em 3 tamanhos de ecrã e nos temas claro/escuro.
 - [ ] Testar falhas controladas: sem voz TTS, sem permissão de clipboard, sem rede.
 - [ ] Escrever testes automatizados (Playwright) para navegação, XP, streak e quiz.
-- [ ] Passar Lighthouse (Performance, Acessibilidade, PWA ≥ 90).
+- [x] Passar Lighthouse (Performance, Acessibilidade, Boas Práticas e SEO ≥ 90); fontes locais, contraste WCAG AA e scripts `defer`.
 
 ## Fase 7 — Backend, contas e sincronização (v1 social)
 - [ ] Criar projecto no **Supabase** (ou Firebase).

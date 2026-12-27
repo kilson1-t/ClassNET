@@ -499,7 +499,7 @@
       v.textContent = '';
       const fn = views[CN.state.tab] || views.home;
       fn(v);
-      v.scrollTop = y;
+      requestAnimationFrame(() => { v.scrollTop = y; });
     },
     phraseOfDay, catSpeaker, postCard, quizCard, el, box, card, btn, muted, label
   };

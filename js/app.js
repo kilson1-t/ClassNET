@@ -47,9 +47,7 @@
       }
     },
 
-    render(keepScroll) {
-      const v = document.getElementById('view');
-      const y = keepScroll ? v.scrollTop : 0;
+    render() {
       const sc = document.getElementById('streak-count');
       sc.textContent = `🔥 ${CN.streak()} · ${CN.state.xp} XP`;
       document.getElementById('btn-theme').textContent =
@@ -58,7 +56,6 @@
         b.toggleAttribute('aria-current', b.dataset.tab === CN.state.tab);
       });
       V.render();
-      v.scrollTop = y;
     },
 
     go(tab) {
