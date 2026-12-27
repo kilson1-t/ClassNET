@@ -1,0 +1,12 @@
+{
+  "name": "classnet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClassNET — testes automatizados (Fase 6)",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

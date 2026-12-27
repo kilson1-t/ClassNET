@@ -84,6 +84,18 @@ PLANO_CLASSNET.md       Checklist completo do projecto
 | Repetir frase do gatinho / conversar com a Mimi | 20 / 10 | 1× por frase/dia · 1× por mensagem |
 | Concluir missão diária | 15 | 1× por missão por dia |
 
+## Testes automatizados
+
+Com **Node.js LTS** instalado:
+```powershell
+npm install
+npm test
+```
+Usa `playwright-core` com o Edge/Chrome já presente no computador (não descarrega browsers). Para testar o site publicado:
+```powershell
+$env:CLASSNET_URL='https://kilson1-t.github.io/ClassNET/'; npm test
+```
+
 ## Activar a Mimi com IA real (opcional)
 
 1. Ligar o repositório `kilson1-t/ClassNET` ao Netlify (sem comando de build; pasta publicada `.`).

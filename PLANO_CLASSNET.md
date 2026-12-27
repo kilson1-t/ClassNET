@@ -66,7 +66,7 @@
 - [x] Checklist funcional: 5 abas sem erros, dados sobrevivem a reload, foco por teclado, toasts claros.
 - [ ] Testar em 3 tamanhos de ecrã e nos temas claro/escuro.
 - [ ] Testar falhas controladas: sem voz TTS, sem permissão de clipboard, sem rede.
-- [ ] Escrever testes automatizados (Playwright) para navegação, XP, streak e quiz.
+- [x] Testes automatizados (Playwright/Edge) em `tests/smoke.mjs`: 5 abas, tema, áudio, Mimi, XP, desafio, mini-lição, persistência e consola (`npm test`).
 - [x] Passar Lighthouse (Performance, Acessibilidade, Boas Práticas e SEO ≥ 90); fontes locais, contraste WCAG AA e scripts `defer`.
 
 ## Fase 7 — Backend, contas e sincronização (v1 social)
@@ -90,7 +90,7 @@
 ## Fase 9 — Funcionalidades avançadas (v2, opcionais)
 - [x] Prática de fala local (repetição da frase do gatinho + conversa com a Mimi, `SpeechRecognition` en-US); feedback de pronúncia detalhado pendente.
 - [x] Novos formatos de exercício nas mini-lições: ditado, preencher lacuna e ordenar palavras (junto com listening e tradução).
-- [x] Tutor IA local «Mimi» (regras + dicas em pt-PT); modelo de linguagem, limite de uso e moderação pendentes.
+- [x] Tutor IA «Mimi» local (regras + dicas em pt-PT) e modo opcional com modelo real via `netlify/functions/mimi.js` com fallback automático; limite de uso e moderação pendentes.
 - [ ] Sincronização diferida (offline-first) robusta.
 
 ## Fase 10 — Empacotamento Android (APK)
