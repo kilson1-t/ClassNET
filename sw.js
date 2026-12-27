@@ -1,4 +1,4 @@
-const CACHE = 'classnet-v11';
+const CACHE = 'classnet-v12';
 importScripts('./js/audio-map.js');
 const ASSETS = [
   './',
@@ -18,12 +18,19 @@ const ASSETS = [
   ...Object.values(self.CLASSNET_AUDIO || {})
 ];
 
+// Pré-cache com concorrência limitada (evita pico de rede/layout no arranque)
+async function precache(c, urls) {
+  const queue = urls.slice();
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (queue.length) {
+      const u = queue.shift();
+      try { await c.add(new Request(u, { cache: 'reload' })); } catch (e) { /* retries no fetch */ }
+    }
+  }));
+}
+
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(c => Promise.allSettled(ASSETS.map(u => c.add(new Request(u, { cache: 'reload' })))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(CACHE).then(c => precache(c, ASSETS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

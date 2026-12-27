@@ -890,7 +890,8 @@
     App.render();
     if ('serviceWorker' in navigator &&
         (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      window.addEventListener('load', () => setTimeout(
+        () => navigator.serviceWorker.register('sw.js').catch(() => {}), 1200));
     }
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
