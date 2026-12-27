@@ -1,4 +1,4 @@
-const CACHE = 'classnet-v9';
+const CACHE = 'classnet-v10';
 importScripts('./js/audio-map.js');
 const ASSETS = [
   './',
