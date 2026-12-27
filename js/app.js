@@ -48,6 +48,7 @@
     },
 
     render() {
+      const y = document.getElementById('view').scrollTop;
       const sc = document.getElementById('streak-count');
       sc.textContent = `🔥 ${CN.streak()} · ${CN.state.xp} XP`;
       document.getElementById('btn-theme').textContent =
@@ -55,7 +56,7 @@
       Array.from(document.getElementById('nav').children).forEach(b => {
         b.toggleAttribute('aria-current', b.dataset.tab === CN.state.tab);
       });
-      V.render();
+      V.render(y);
     },
 
     go(tab) {

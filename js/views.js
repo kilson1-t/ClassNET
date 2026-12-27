@@ -493,13 +493,13 @@
   };
 
   window.ClassNetViews = {
-    render() {
+    render(savedY) {
       const v = document.getElementById('view');
-      const y = v.scrollTop;
+      const y = savedY === undefined ? v.scrollTop : savedY;
       v.textContent = '';
       const fn = views[CN.state.tab] || views.home;
       fn(v);
-      requestAnimationFrame(() => { v.scrollTop = y; });
+      if (y) requestAnimationFrame(() => { v.scrollTop = y; });
     },
     phraseOfDay, catSpeaker, postCard, quizCard, el, box, card, btn, muted, label
   };
