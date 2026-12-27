@@ -25,7 +25,7 @@
 
   function fresh() {
     return {
-      version: 4,
+      version: 5,
       xp: 0,
       streak: 0,
       bestStreak: 0,
@@ -48,6 +48,7 @@
       tab: 'home',
       theme: 'light',
       rate: 0.85,
+      aiMode: 'local',
       dailyGoal: 3,
       dailyActions: {},
       badges: [],
@@ -76,7 +77,8 @@
     f.lastHeartAt = Number(f.lastHeartAt) || 0;
     if (raw.version && raw.version < 4 && f.theme === 'auto') f.theme = 'light';
     if (!['auto', 'light', 'dark'].includes(f.theme)) f.theme = 'light';
-    f.version = 4;
+    if (!['local', 'remote'].includes(f.aiMode)) f.aiMode = 'local';
+    f.version = 5;
     // Compatibilidade com o protótipo v1 (chave "classnet")
     if (raw.liked) f.likes['phrase-of-the-day'] = true;
     if (Array.isArray(raw.comments)) {

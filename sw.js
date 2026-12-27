@@ -1,10 +1,12 @@
-const CACHE = 'classnet-v7';
+const CACHE = 'classnet-v9';
 importScripts('./js/audio-map.js');
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
+  './fonts/bricolage-grotesque-latin.woff2',
+  './fonts/figtree-latin.woff2',
   './js/audio-map.js',
   './js/content.js',
   './js/state.js',

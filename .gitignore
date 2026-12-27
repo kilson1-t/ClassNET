@@ -8,3 +8,10 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+
+# Netlify / Node
+.env
+.env.*
+node_modules/
+netlify/functions/node_modules/
+reports/

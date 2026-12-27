@@ -472,7 +472,11 @@
         el('p', 'Meta diária', 'tiny mut'),
         box('chips', ...[2, 3, 5].map(g => btn(`${g} acções`, 'chip' + (s.dailyGoal === g ? ' active' : ''), () => window.App.setGoal(g)))),
         el('p', 'Velocidade da voz', 'tiny mut'),
-        box('chips', ...[0.75, 0.85, 1].map(r => btn(`${r}×`, 'chip' + (Math.abs(s.rate - r) < 0.01 ? ' active' : ''), () => window.App.setRate(r))))));
+        box('chips', ...[0.75, 0.85, 1].map(r => btn(`${r}×`, 'chip' + (Math.abs(s.rate - r) < 0.01 ? ' active' : ''), () => window.App.setRate(r)))),
+        el('p', 'Mimi · Gatinho IA', 'tiny mut'),
+        box('chips', ...[['local', 'Local (offline)'], ['remote', 'IA real (Netlify)']].map(([m, label]) =>
+          btn(label, 'chip' + (s.aiMode === m ? ' active' : ''), () => window.App.setAiMode(m)))),
+        muted('A IA real requer publicar no Netlify com MIMI_API_KEY configurada; sem isso a Mimi usa o modo local automaticamente.')));
 
       if (window.App && window.App.installPrompt) {
         v.append(card(el('h2', '📲 Instalar aplicação'),

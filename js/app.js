@@ -252,7 +252,7 @@
       this.openSheet('🐱 Mimi · Gatinho IA',
         V.box('ai-head-row',
           el('span', '🐱', 'ai-cat-avatar'),
-          el('span', 'Conversa local · A1–A2', 'tiny mut'),
+          el('span', CN.state.aiMode === 'remote' ? 'Mimi IA (Netlify) · A1–A2' : 'Conversa local · A1–A2', 'tiny mut'),
           btn(this.catAiVoice ? '🔊 Voz ligada' : '🔇 Voz desligada', 'small ghost', () => {
             this.catAiVoice = !this.catAiVoice;
             this.openCatAI();
@@ -271,6 +271,15 @@
       setTimeout(() => { if (!document.getElementById('ai-messages')) return; const i = document.getElementById('ai-input'); if (i) i.focus(); }, 40);
     },
 
+    setAiMode(mode) {
+      CN.state.aiMode = mode === 'remote' ? 'remote' : 'local';
+      CN.save();
+      this.toast(CN.state.aiMode === 'remote'
+        ? 'Mimi em modo IA real (requer Netlify com chave configurada).'
+        : 'Mimi em modo local (funciona offline).');
+      this.render(true);
+    },
+
     sendCatAI(text, input) {
       if (!text) return;
       if (input) input.value = '';
@@ -281,8 +290,7 @@
       CN.save();
       this.renderCatAIMessages(true);
       clearTimeout(this.catAiTimer);
-      this.catAiTimer = setTimeout(() => {
-        const r = window.CatAI.reply(text, { turn, name: this.catAiName() });
+      const finish = r => {
         CN.state.chat.push({ who: 'cat', en: r.en, pt: r.pt, tip: r.tip, prompt: r.prompt });
         CN.state.chat = CN.state.chat.slice(-60);
         const a = CN.award('chat:' + CN.today() + ':' + turn, 10);
@@ -290,7 +298,21 @@
         this.render(true);
         if (this.catAiVoice) this.speakCat(r.en);
         if (a.granted) this.toast('+10 XP. A Mimi adorou conversar contigo!');
-      }, 480 + Math.floor(Math.random() * 260));
+      };
+      const local = () => window.CatAI.reply(text, { turn, name: this.catAiName() });
+      if (CN.state.aiMode === 'remote' && window.CatAI.remoteReply) {
+        const history = chat.slice(0, -2);
+        this.catAiTimer = setTimeout(() => {
+          window.CatAI.remoteReply(text, { name: this.catAiName(), history })
+            .then(finish)
+            .catch(() => {
+              this.toast('IA real indisponível — a usar a Mimi local.');
+              finish(local());
+            });
+        }, 280);
+      } else {
+        this.catAiTimer = setTimeout(() => finish(local()), 480 + Math.floor(Math.random() * 260));
+      }
     },
 
     catAiListen(input) {

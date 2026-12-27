@@ -191,5 +191,40 @@
     return Object.assign({}, fb, { tip, prompt: 'Repeat the phrase or say "Help me"' });
   }
 
-  window.CatAI = { reply, starterPrompts: ['Hello, Mimi!', 'How are you?', 'My name is...', 'I like pizza', 'Help me', 'Bye!'] };
+  // Modo IA real: função Netlify (/.netlify/functions/mimi) com chave no servidor.
+  // Qualquer falha faz a app recair automaticamente no motor local.
+  async function remoteReply(text, ctx = {}) {
+    if (location.protocol === 'file:') throw new Error('IA real requer HTTPS/Netlify');
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 9000) : null;
+    try {
+      const res = await fetch('/.netlify/functions/mimi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller ? controller.signal : undefined,
+        body: JSON.stringify({
+          message: text,
+          name: ctx.name || '',
+          history: (ctx.history || []).slice(-6)
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      if (!d || !d.en) throw new Error('resposta vazia');
+      return {
+        en: String(d.en).slice(0, 400),
+        pt: String(d.pt || '').slice(0, 400),
+        tip: String(d.tip || '').slice(0, 240),
+        prompt: String(d.prompt || '').slice(0, 140)
+      };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  window.CatAI = {
+    reply,
+    remoteReply,
+    starterPrompts: ['Hello, Mimi!', 'How are you?', 'My name is...', 'I like pizza', 'Help me', 'Bye!']
+  };
 })();
